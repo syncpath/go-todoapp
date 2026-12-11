@@ -25,10 +25,11 @@ env-port-forward:
 env-port-close:
 	@docker compose down port-forward
 
-migrate-create: @if [ -z "$(seq)" ]; then \ echo "Отсутствует параметр seq."; \
+migrate-create: 
+	@if [ -z "$(seq)" ]; then \ 
+			echo "Отсутствует параметр seq."; \
   		exit 1; \
   	fi;
-
 	@docker compose run --rm todoapp-postgres-migrate \
 		create \
 		-ext sql \
